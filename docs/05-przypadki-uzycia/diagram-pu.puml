@@ -1,0 +1,40 @@
+
+@startuml
+
+left to right direction
+
+actor "Pracownik" as P
+actor "Kierownik" as K
+actor "Administrator" as A
+
+rectangle "System URLOPY" {
+
+  usecase "UC-00\nLogowanie do systemu" as UC00
+  usecase "UC-01\nPodgląd salda i historii urlopów" as UC01
+  usecase "UC-02\nPodgląd kalendarza nieobecności" as UC02
+  usecase "UC-03\nZłożenie planowanego wniosku urlopowego" as UC03
+  usecase "UC-04\nZgłoszenie urlopu na żądanie" as UC04
+  usecase "UC-05\nAnulowanie zatwierdzonego wniosku" as UC05
+  usecase "UC-06\nRozpatrzenie wniosku urlopowego" as UC06
+  usecase "UC-07\nZarządzanie kontami i limitami" as UC07
+  usecase "UC-08\nAnulowanie nierozpatrzonego wniosku" as UC08
+  usecase "UC-09\nGenerowanie raportów HR" as UC09
+}
+
+P -- UC00
+P -- UC01
+P -- UC02
+P -- UC03
+P -- UC04
+P -- UC05
+P -- UC08
+
+K -- UC00
+K -- UC02
+K -- UC06
+
+A -- UC00
+A -- UC07
+A -- UC09
+
+@enduml
