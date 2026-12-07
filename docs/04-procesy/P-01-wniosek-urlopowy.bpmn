@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="Definitions_P01"
+                  targetNamespace="http://bpmn.io/schema/bpmn"
+                  exporter="bpmn-js"
+                  exporterVersion="17.0.0">
+  <bpmn:collaboration id="Collaboration_P01">
+    <bpmn:participant id="Participant_Org" name="Organizacja (System URLOPY)" processRef="Process_P01" />
+    <bpmn:participant id="Participant_Mail" name="Serwer poczty (SMTP)" />
+    <bpmn:messageFlow id="MessageFlow_1" name="e-mail do zastępcy" sourceRef="Activity_P01_4" targetRef="Participant_Mail" />
+    <bpmn:messageFlow id="MessageFlow_2" name="e-mail do przełożonego" sourceRef="Activity_P01_6" targetRef="Participant_Mail" />
+    <bpmn:messageFlow id="MessageFlow_3" name="e-mail odmowa zastępstwa" sourceRef="Activity_P01_7" targetRef="Participant_Mail" />
+    <bpmn:messageFlow id="MessageFlow_4" name="e-mail decyzja (zatw.)" sourceRef="Activity_P01_9" targetRef="Participant_Mail" />
+    <bpmn:messageFlow id="MessageFlow_5" name="e-mail decyzja (odrz.)" sourceRef="Activity_P01_10" targetRef="Participant_Mail" />
+  </bpmn:collaboration>
+
+  <bpmn:process id="Process_P01" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_P01">
+      <bpmn:lane id="Lane_Pracownik" name="Pracownik">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_G2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_E1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System URLOPY">
+        <bpmn:flowNodeRef>Activity_P01_3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_G3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_E2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_P01_10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_E3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_E4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Zastepca" name="Zastępca">
+        <bpmn:flowNodeRef>Activity_P01_5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_G4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Przelozony" name="Przełożony">
+        <bpmn:flowNodeRef>Activity_P01_8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_G5</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="StartEvent_1" name="Potrzeba urlopu">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_P01_1" name="P-01.1 Sprawdź saldo i kalendarz zespołu">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_P01_2" name="P-01.2 Wypełnij wniosek (daty, typ, ew. zastępca)">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_G2_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_P01_3" name="P-01.3 Zweryfikuj saldo, dni robocze i kolizję zastępcy">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_G1" name="Dane i reguły spełnione?">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1_Nie</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G1_Tak</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_G2" name="Poprawić dane?">
+      <bpmn:incoming>Flow_G1_Nie</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G2_Nie</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_E1" name="Rezygnacja">
+      <bpmn:incoming>Flow_G2_Nie</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_G3" name="Wniosek &gt; 3 dni robocze?">
+      <bpmn:incoming>Flow_G1_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_G3_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G3_Nie</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_P01_4" name="P-01.4 Zapisz (Oczekuje na zastępcę) i powiadom zastępcę">
+      <bpmn:incoming>Flow_G3_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_P01_5" name="P-01.5 Rozpatrz prośbę o zastępstwo">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_G4" name="Potwierdza zastępstwo?">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_G4_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G4_Nie</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_P01_7" name="P-01.7 Zmień status na Odrzucony (zastępstwo) i powiadom">
+      <bpmn:incoming>Flow_G4_Nie</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_E2" name="Zastępstwo odrzucone">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_P01_6" name="P-01.6 Ustaw status Oczekujący i powiadom przełożonego">
+      <bpmn:incoming>Flow_G4_Tak</bpmn:incoming>
+      <bpmn:incoming>Flow_G3_Nie</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_P01_8" name="P-01.8 Rozpatrz wniosek i potwierdzone zastępstwo">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_G5" name="Zatwierdzić wniosek?">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_G5_Tak</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G5_Nie</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_P01_9" name="P-01.9 Zmień status na Zatwierdzony, pomniejsz saldo">
+      <bpmn:incoming>Flow_G5_Tak</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_E3" name="Wniosek zatwierdzony">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_P01_10" name="P-01.10 Zmień status na Odrzucony, zwolnij rezerwację">
+      <bpmn:incoming>Flow_G5_Nie</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_E4" name="Wniosek odrzucony">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Activity_P01_1" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Activity_P01_1" targetRef="Activity_P01_2" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Activity_P01_2" targetRef="Activity_P01_3" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Activity_P01_3" targetRef="Gateway_G1" />
+    <bpmn:sequenceFlow id="Flow_G1_Nie" name="nie" sourceRef="Gateway_G1" targetRef="Gateway_G2" />
+    <bpmn:sequenceFlow id="Flow_G2_Tak" name="tak" sourceRef="Gateway_G2" targetRef="Activity_P01_2" />
+    <bpmn:sequenceFlow id="Flow_G2_Nie" name="nie" sourceRef="Gateway_G2" targetRef="EndEvent_E1" />
+    <bpmn:sequenceFlow id="Flow_G1_Tak" name="tak" sourceRef="Gateway_G1" targetRef="Gateway_G3" />
+    <bpmn:sequenceFlow id="Flow_G3_Tak" name="tak (> 3 dni)" sourceRef="Gateway_G3" targetRef="Activity_P01_4" />
+    <bpmn:sequenceFlow id="Flow_G3_Nie" name="nie (≤ 3 dni)" sourceRef="Gateway_G3" targetRef="Activity_P01_6" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Activity_P01_4" targetRef="Activity_P01_5" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Activity_P01_5" targetRef="Gateway_G4" />
+    <bpmn:sequenceFlow id="Flow_G4_Tak" name="tak" sourceRef="Gateway_G4" targetRef="Activity_P01_6" />
+    <bpmn:sequenceFlow id="Flow_G4_Nie" name="nie" sourceRef="Gateway_G4" targetRef="Activity_P01_7" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Activity_P01_7" targetRef="EndEvent_E2" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Activity_P01_6" targetRef="Activity_P01_8" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Activity_P01_8" targetRef="Gateway_G5" />
+    <bpmn:sequenceFlow id="Flow_G5_Tak" name="tak" sourceRef="Gateway_G5" targetRef="Activity_P01_9" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Activity_P01_9" targetRef="EndEvent_E3" />
+    <bpmn:sequenceFlow id="Flow_G5_Nie" name="nie" sourceRef="Gateway_G5" targetRef="Activity_P01_10" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Activity_P01_10" targetRef="EndEvent_E4" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_P01">
+    <bpmndi:BPMNPlane id="BPMNPlane_P01" bpmnElement="Collaboration_P01">
+      <bpmndi:BPMNShape id="Participant_Org_di" bpmnElement="Participant_Org" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1820" height="760" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Pracownik_di" bpmnElement="Lane_Pracownik" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1790" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_System_di" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="190" y="250" width="1790" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Zastepca_di" bpmnElement="Lane_Zastepca" isHorizontal="true">
+        <dc:Bounds x="190" y="520" width="1790" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Przelozony_di" bpmnElement="Lane_Przelozony" isHorizontal="true">
+        <dc:Bounds x="190" y="680" width="1790" height="160" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="242" y="147" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="221" y="190" width="78" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_1_di" bpmnElement="Activity_P01_1">
+        <dc:Bounds x="320" y="125" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_2_di" bpmnElement="Activity_P01_2">
+        <dc:Bounds x="480" y="125" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_G2_di" bpmnElement="Gateway_G2" isMarkerVisible="true">
+        <dc:Bounds x="655" y="140" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="641" y="116" width="78" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_E1_di" bpmnElement="EndEvent_E1">
+        <dc:Bounds x="772" y="147" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="761" y="190" width="58" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Activity_P01_3_di" bpmnElement="Activity_P01_3">
+        <dc:Bounds x="480" y="340" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_G1_di" bpmnElement="Gateway_G1" isMarkerVisible="true">
+        <dc:Bounds x="655" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="645" y="412" width="71" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_G3_di" bpmnElement="Gateway_G3" isMarkerVisible="true">
+        <dc:Bounds x="765" y="355" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="748" y="318" width="84" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_4_di" bpmnElement="Activity_P01_4">
+        <dc:Bounds x="870" y="340" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_7_di" bpmnElement="Activity_P01_7">
+        <dc:Bounds x="1060" y="270" width="130" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_E2_di" bpmnElement="EndEvent_E2">
+        <dc:Bounds x="1232" y="289" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1221" y="332" width="58" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_6_di" bpmnElement="Activity_P01_6">
+        <dc:Bounds x="1220" y="390" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_9_di" bpmnElement="Activity_P01_9">
+        <dc:Bounds x="1560" y="300" width="130" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_E3_di" bpmnElement="EndEvent_E3">
+        <dc:Bounds x="1742" y="319" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1726" y="362" width="68" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_P01_10_di" bpmnElement="Activity_P01_10">
+        <dc:Bounds x="1560" y="405" width="130" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_E4_di" bpmnElement="EndEvent_E4">
+        <dc:Bounds x="1742" y="424" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1733" y="467" width="54" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Activity_P01_5_di" bpmnElement="Activity_P01_5">
+        <dc:Bounds x="870" y="560" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_G4_di" bpmnElement="Gateway_G4" isMarkerVisible="true">
+        <dc:Bounds x="1100" y="575" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1095" y="632" width="60" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Activity_P01_8_di" bpmnElement="Activity_P01_8">
+        <dc:Bounds x="1220" y="720" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_G5_di" bpmnElement="Gateway_G5" isMarkerVisible="true">
+        <dc:Bounds x="1435" y="735" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1431" y="792" width="58" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Participant_Mail_di" bpmnElement="Participant_Mail" isHorizontal="true">
+        <dc:Bounds x="160" y="880" width="1820" height="80" />
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="165" />
+        <di:waypoint x="320" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="440" y="165" />
+        <di:waypoint x="480" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="540" y="205" />
+        <di:waypoint x="540" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="610" y="380" />
+        <di:waypoint x="655" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_Nie_di" bpmnElement="Flow_G1_Nie">
+        <di:waypoint x="680" y="355" />
+        <di:waypoint x="680" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_Tak_di" bpmnElement="Flow_G2_Tak">
+        <di:waypoint x="655" y="165" />
+        <di:waypoint x="600" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_Nie_di" bpmnElement="Flow_G2_Nie">
+        <di:waypoint x="705" y="165" />
+        <di:waypoint x="772" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_Tak_di" bpmnElement="Flow_G1_Tak">
+        <di:waypoint x="705" y="380" />
+        <di:waypoint x="765" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_Tak_di" bpmnElement="Flow_G3_Tak">
+        <di:waypoint x="815" y="380" />
+        <di:waypoint x="870" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_Nie_di" bpmnElement="Flow_G3_Nie">
+        <di:waypoint x="790" y="405" />
+        <di:waypoint x="790" y="495" />
+        <di:waypoint x="1285" y="495" />
+        <di:waypoint x="1285" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="935" y="420" />
+        <di:waypoint x="935" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1000" y="600" />
+        <di:waypoint x="1100" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_Tak_di" bpmnElement="Flow_G4_Tak">
+        <di:waypoint x="1150" y="600" />
+        <di:waypoint x="1255" y="600" />
+        <di:waypoint x="1255" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_Nie_di" bpmnElement="Flow_G4_Nie">
+        <di:waypoint x="1125" y="575" />
+        <di:waypoint x="1125" y="345" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1190" y="307" />
+        <di:waypoint x="1232" y="307" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1285" y="470" />
+        <di:waypoint x="1285" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1350" y="760" />
+        <di:waypoint x="1435" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G5_Tak_di" bpmnElement="Flow_G5_Tak">
+        <di:waypoint x="1460" y="735" />
+        <di:waypoint x="1460" y="338" />
+        <di:waypoint x="1560" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1690" y="338" />
+        <di:waypoint x="1742" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G5_Nie_di" bpmnElement="Flow_G5_Nie">
+        <di:waypoint x="1485" y="760" />
+        <di:waypoint x="1520" y="760" />
+        <di:waypoint x="1520" y="442" />
+        <di:waypoint x="1560" y="442" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1690" y="442" />
+        <di:waypoint x="1742" y="442" />
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="MessageFlow_1_di" bpmnElement="MessageFlow_1">
+        <di:waypoint x="910" y="420" />
+        <di:waypoint x="910" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_2_di" bpmnElement="MessageFlow_2">
+        <di:waypoint x="1315" y="470" />
+        <di:waypoint x="1315" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_3_di" bpmnElement="MessageFlow_3">
+        <di:waypoint x="1160" y="345" />
+        <di:waypoint x="1160" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_4_di" bpmnElement="MessageFlow_4">
+        <di:waypoint x="1625" y="375" />
+        <di:waypoint x="1625" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_5_di" bpmnElement="MessageFlow_5">
+        <di:waypoint x="1655" y="480" />
+        <di:waypoint x="1655" y="880" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
