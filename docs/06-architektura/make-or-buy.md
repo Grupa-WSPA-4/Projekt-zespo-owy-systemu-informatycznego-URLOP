@@ -1,19 +1,20 @@
-# Lista kandydatów „Make or Buy” 
+# Lista kandydatów „Make or Buy”
 
-Zgodnie z analizą procesów biznesowych TO-BE oraz specyfikacją wymagań dla systemu URLOP, poniżej przedstawiono zestawienie głównych funkcji systemu. Tabela wskazuje, które elementy zostaną zaprogramowane przez zespół od podstaw (**make**), a które zostaną zrealizowane przy użyciu gotowych rozwiązań — usług uczelni, zewnętrznych API lub bibliotek open-source (**buy**).
+**Wersja:** 0.2 (07.12.2026)
 
 ## Tabela kandydatów
 
 | Funkcja / wymaganie | Gotowe rozwiązanie (kandydat) | Wstępnie | Uzasadnienie / pytanie |
 |---|---|---|---|
-| **FR-XX: Logowanie i uwierzytelnianie użytkowników** | SSO uczelni (WSPA) / protokół OAuth2 | **buy** | Uczelnia posiada własne SSO; dodatkowo wymaganie NFR zabrania nam przechowywania haseł użytkowników w naszej bazie. |
-| **FR-XX: Powiadomienia e-mail (np. o akceptacji wniosku)** | Serwer poczty uczelni (SMTP) / Zewnętrzna usługa (np. SendGrid) | **buy** | Brak uzasadnienia dla pisania własnego serwera poczty. **Pytanie:** czy uczelnia udostępni nam dane SMTP do wysyłki e-maili z aplikacji? |
-| **FR-XX: Weryfikacja dni ustawowo wolnych od pracy** | Zewnętrzne API (np. Nager.Date lub polskie API rządowe) | **buy** | Ręczne utrzymywanie słownika świąt i weekendów jest podatne na błędy. Zewnętrzne API automatycznie dostarczy te dane do kalkulatora urlopów. |
-| **FR-XX: Widok kalendarza urlopów (UI)** | Gotowa biblioteka front-end (np. FullCalendar.io) | **do decyzji** | Przyspieszy budowę interfejsu, ale wymaga sprawdzenia, czy łatwo zintegruje się z naszym systemem i modelem danych. |
-| **FR-XX: Eksport zatwierdzonego wniosku do PDF** | Gotowa biblioteka w języku Python (np. ReportLab lub WeasyPrint) | **buy** | Generowanie układu dokumentów PDF od zera jest nieefektywne; gotowe biblioteki to rynkowy standard. |
-| **NFR-XX: Przechowywanie danych i relacji** | Relacyjna baza danych (PostgreSQL lub SQLite) | **buy** | Używamy sprawdzonego gotowego silnika DBMS, nie tworzymy własnego mechanizmu zapisu danych na dysku. |
-| **FR-04, FR-05: Rejestracja wniosku, proces akceptacji i kolizje** | — | **make** | Rdzeń domeny biznesowej systemu. System musi obsługiwać specyficzne reguły (BR-01...BR-07), co wymaga autorskiej implementacji. |
-| **FR-XX: Obliczanie dostępnego limitu urlopowego** | — | **make** | Ścisłe reguły biznesowe zależące od stażu pracy i specyfiki organizacji, które musimy zaimplementować i przetestować samodzielnie. |
+| **FR-01: Logowanie i uwierzytelnianie** (NFR-02) | SSO uczelni (WSPA) / OAuth2 **albo** logowanie lokalne z bcrypt | **do decyzji** | SSO ogranicza przechowywanie haseł, ale wymaga dostępu do uczelnianego IdP. Przy logowaniu lokalnym obowiązuje NFR-02 (bcrypt + HTTPS). **Pytanie:** czy uczelnia udostępni SSO? Decyzja → ADR-002. |
+| **FR-06, FR-19: Powiadomienia e-mail** | Serwer SMTP uczelni / usługa zewnętrzna (np. SendGrid) | **buy** | Brak uzasadnienia dla własnego serwera poczty. **Pytanie:** czy uczelnia udostępni dane SMTP? |
+| **BR-07: Dni ustawowo wolne od pracy** (FR-03, FR-05) | Zewnętrzne API (np. Nager.Date) lub własna tabela świąt | **do decyzji** | API zmniejsza ryzyko błędów, ale uzależnia system od usługi zewnętrznej; tabela świąt jest prosta do utrzymania. |
+| **FR-10: Widok kalendarza (UI)** | Biblioteka front-end (np. FullCalendar) | **do decyzji** | Przyspieszy budowę UI; wymaga sprawdzenia integracji z modelem danych. |
+| **FR-15: Raporty (eksport)** | Biblioteka do CSV/PDF (np. ReportLab, WeasyPrint) | **buy** | Format eksportu do ustalenia (Q-06). Generowanie plików od zera jest nieefektywne. |
+| **NFR-04: Przechowywanie danych i kopie zapasowe** | Relacyjna baza danych (PostgreSQL lub SQLite) | **buy** | Używamy sprawdzonego silnika DBMS. |
+| **FR-03, FR-04, FR-05, FR-07, FR-08, FR-09, FR-12, FR-18: obsługa wniosków** | — | **make** | Rdzeń domeny: reguły BR-01…BR-08 wymagają autorskiej implementacji. |
+| **BR-01: Obliczanie salda i salda dostępnego** | — | **make** | Reguły zależne od organizacji, które musimy zaimplementować i przetestować. |
 
 ## Podsumowanie
-Większość komponentów infrastrukturalnych oraz technicznych (baza danych, wysyłka e-maili, logowanie, generowanie PDF) zostanie oparta na gotowych rozwiązaniach (**buy**), co pozwoli zaoszczędzić czas zespołu z ograniczonym budżetem (0 PLN). Z kolei cały rdzeń biznesowy systemu, czyli logika procesowania wniosków urlopowych i walidacja reguł, zostanie zaimplementowany od zera (**make**). Ostateczne decyzje architektoniczne zostaną udokumentowane w postaci rejestru ADR (Architecture Decision Records).
+
+Komponenty infrastrukturalne (baza danych, e-mail, eksport plików) oprzemy na gotowych rozwiązaniach (**buy**), a rdzeń biznesowy — obsługę wniosków, reguły limitów i walidacje — napiszemy samodzielnie (**make**). Logowanie, kalendarz i dni wolne czekają na decyzję. Decyzje zapiszemy w rejestrze ADR.
