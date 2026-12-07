@@ -1,0 +1,56 @@
+@startuml
+title Diagram przypadków użycia — System URLOPY
+left to right direction
+
+actor "Pracownik" as P
+actor "Zastępca" as Z
+actor "Przełożony" as K
+actor "Administrator (Kadry)" as A
+actor "Serwer e-mail" as M <<system>>
+
+Z -|> P
+
+rectangle "System URLOPY" {
+  usecase "UC-00\nLogowanie do systemu" as UC00
+  usecase "UC-01\nPodgląd salda i historii urlopów" as UC01
+  usecase "UC-02\nPodgląd kalendarza nieobecności" as UC02
+  usecase "UC-03\nZłożenie planowanego wniosku urlopowego" as UC03
+  usecase "UC-04\nZgłoszenie urlopu na żądanie" as UC04
+  usecase "UC-05\nAnulowanie zatwierdzonego wniosku" as UC05
+  usecase "UC-06\nRozpatrzenie wniosku urlopowego" as UC06
+  usecase "UC-07\nZarządzanie kontami i limitami" as UC07
+  usecase "UC-08\nAnulowanie nierozpatrzonego wniosku" as UC08
+  usecase "UC-09\nGenerowanie raportów nieobecności" as UC09
+  usecase "UC-10\nPotwierdzenie lub odrzucenie zastępstwa" as UC10
+  usecase "Weryfikacja salda dostępnego" as WS
+}
+
+P -- UC00
+P -- UC01
+P -- UC02
+P -- UC03
+P -- UC04
+P -- UC05
+P -- UC08
+
+Z -- UC10
+
+K -- UC00
+K -- UC02
+K -- UC06
+K -- UC05
+
+A -- UC00
+A -- UC07
+A -- UC09
+
+UC03 ..> WS : <<include>>
+UC04 ..> WS : <<include>>
+UC02 ..> UC06 : <<extend>>
+
+UC03 -- M
+UC04 -- M
+UC05 -- M
+UC06 -- M
+UC10 -- M
+@enduml
