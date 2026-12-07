@@ -3,12 +3,9 @@ title Diagram przypadków użycia — System URLOPY
 left to right direction
 
 actor "Pracownik" as P
-actor "Zastępca" as Z
 actor "Przełożony" as K
 actor "Administrator (Kadry)" as A
 actor "Serwer e-mail" as M <<system>>
-
-Z -|> P
 
 rectangle "System URLOPY" {
   usecase "UC-00\nLogowanie do systemu" as UC00
@@ -21,7 +18,6 @@ rectangle "System URLOPY" {
   usecase "UC-07\nZarządzanie kontami i limitami" as UC07
   usecase "UC-08\nAnulowanie nierozpatrzonego wniosku" as UC08
   usecase "UC-09\nGenerowanie raportów nieobecności" as UC09
-  usecase "UC-10\nPotwierdzenie lub odrzucenie zastępstwa" as UC10
   usecase "Weryfikacja salda dostępnego" as WS
 }
 
@@ -32,8 +28,6 @@ P -- UC03
 P -- UC04
 P -- UC05
 P -- UC08
-
-Z -- UC10
 
 K -- UC00
 K -- UC02
@@ -52,5 +46,4 @@ UC03 -- M
 UC04 -- M
 UC05 -- M
 UC06 -- M
-UC10 -- M
 @enduml
