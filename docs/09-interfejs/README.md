@@ -18,3 +18,16 @@
 * **E-05 Panel administracyjny / HR** — zarządzanie kontami użytkowników, strukturą zespołów oraz rocznymi limitami dni wolnych.
 
 ---
+
+## 3. Kluczowe scenariusze objęte prototypem
+1. **Złożenie wniosku o urlop ze wskazaniem zastępcy** (`E-01` → `E-02` → `E-01`).
+2. **Zgłoszenie jednodniowego urlopu na żądanie** (`E-01` → `E-02`).
+3. **Rozpatrzenie wniosku pracownika przez przełożonego** (`E-04`).
+
+---
+
+## 4. Zawartość katalogu `docs/09-interfejs/`
+* `README.md` — dokumentacja przeglądowa modułu UI oraz link do prototypu.
+* `mapa-ekranow-i-przeplywy.md` — mapa nawigacji oraz przepływy użytkownika (User Flows).
+* `test-uzytecznosci-plan.md` — scenariusz i zadania do testów użyteczności.
+* `wireframes-eksport.pdf` *(lub pliki `.png`)* — statyczny eksport ekranów prototypu.
