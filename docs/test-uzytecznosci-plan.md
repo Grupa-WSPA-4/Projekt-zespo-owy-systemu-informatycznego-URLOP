@@ -36,3 +36,40 @@ Celem testów użyteczności jest weryfikacja ergonomii, intuicyjności nawigacj
 * **Kryterium sukcesu:** Wniosek zostaje poprawnie wysłany z przypisanym zastępcą, a system wyświetla potwierdzenie złożenia.
 
 ---
+
+### Zadanie 3 (T-03): Zgłoszenie urlopu na żądanie
+* **Rola:** Pracownik
+* **Powiązane wymagania / ekrany:** `US-08` (`FR-11`) | `E-01`, `E-02`
+* **Treść zadania dla uczestnika:**  
+  *„Rano okazało się, że z przyczyn nagłych nie możesz dziś pojawić się w pracy. Zgłoś w systemie jednodniowy urlop na żądanie na dzień dzisiejszy.”*
+* **Ścieżka oczekiwana:** `E-01 Dashboard pracownika` → `E-02 Formularz wniosku` → wybór trybu *Urlop na żądanie* i dzisiejszej daty → wysłanie zgłoszenia.
+* **Kryterium sukcesu:** Uczestnik bez problemu odnajduje opcję urlopu na żądanie i rejestruje nieobecność poniżej 30 sekund.
+
+---
+
+### Zadanie 4 (T-04): Weryfikacja zastępstwa i akceptacja wniosku podwładnego
+* **Rola:** Przełożony
+* **Powiązane wymagania / ekrany:** `US-04`, `US-06` (`FR-07`, `FR-08`, `FR-09`) | `E-04`
+* **Treść zadania dla uczestnika:**  
+  *„Otrzymałeś informację o nowym wniosku urlopowym od członka Twojego zespołu. Otwórz panel przełożonego, sprawdź, kogo pracownik wyznaczył na swoje zastępstwo, a następnie zaakceptuj wniosek.”*
+* **Ścieżka oczekiwana:** `E-04 Panel przełożonego` (lista wniosków oczekujących) → podgląd szczegółów wniosku i osoby zastępującej → kliknięcie *Akceptuj*.
+* **Kryterium sukcesu:** Przełożony odnajduje informację o zastępcy przed podjęciem decyzji i zmienia status wniosku na *Zatwierdzony*.
+
+---
+
+### Zadanie 5 (T-05): Aktualizacja rocznego limitu urlopowego pracownika
+* **Rola:** Administrator / Kadry (HR)
+* **Powiązane wymagania / ekrany:** `US-09`, `US-10` (`FR-13`, `FR-14`) | `E-05`
+* **Treść zadania dla uczestnika:**  
+  *„Nowy pracownik dostarczył dokumenty potwierdzające wyższy staż pracy, co uprawnia go do 26 dni urlopu zamiast 20. Odszukaj jego profil w panelu administracyjnym i zaktualizuj roczną pulę dni.”*
+* **Ścieżka oczekiwana:** `E-05 Panel administracyjny / HR` → wyszukanie pracownika na liście → edycja wymiaru urlopu (zmiana z 20 na 26) → zapisanie zmian.
+* **Kryterium sukcesu:** Zmiana limitu zostaje zapisana bez błędów nawigacji w czasie poniżej 60 sekund.
+
+---
+
+## 4. Mierzone metryki i kryteria zaliczenia
+Podczas każdego zadania moderator odnotowuje następujące wskaźniki:
+* **Skuteczność (Task Completion Rate):** czy zadanie zostało ukończone samodzielnie (Tak / Tak z podpowiedzią / Nie).
+* **Czas wykonania zadania:** mierzony w sekundach od momentu przeczytania polecenia do osiągnięcia ekranu końcowego.
+* **Liczba błędów / zbędnych kliknięć:** miejsca, w których użytkownik kliknął niewłaściwy element lub miał wątpliwości co do działania interfejsu.
+* **Subiektywna ocena (1–5):** krótka ocena łatwości wykonania zadania po każdym scenariuszu.
